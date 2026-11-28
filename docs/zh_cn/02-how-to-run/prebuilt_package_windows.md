@@ -217,7 +217,7 @@ save_file = 'end2end.onnx'
 deploy_cfg = 'mmdeploy/configs/mmpretrain/classification_tensorrt_static-224x224.py'
 model_cfg = 'mmpretrain/configs/resnet/resnet18_8xb32_in1k.py'
 model_checkpoint = 'resnet18_8xb32_in1k_20210831-fbbb1da6.pth'
-device = 'cpu'
+device = 'cuda'
 
 # 1. convert model to IR(onnx)
 torch2onnx(img, work_dir, save_file, deploy_cfg, model_cfg,
@@ -227,7 +227,6 @@ torch2onnx(img, work_dir, save_file, deploy_cfg, model_cfg,
 onnx_model = os.path.join(work_dir, save_file)
 save_file = 'end2end.engine'
 model_id = 0
-device = 'cuda'
 onnx2tensorrt(work_dir, save_file, model_id, deploy_cfg, onnx_model, device)
 
 # 3. extract pipeline info for sdk use (dump-info)
